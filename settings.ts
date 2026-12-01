@@ -51,6 +51,7 @@ export interface SoundboardSettings {
   mediaElementThresholdMB: number; // 0 disables MediaElement playback
   ambienceVolume: number; // global ambience multiplier 0..1
   simpleView: boolean; // global default: true = simple list
+  playOnlyWithButton: boolean; // if true, tiles/rows don't start playback on tap; use the play button
   folderViewModes: Record<string, "grid" | "simple">; // folderPath -> mode
   tileSizingMode: TileSizingMode; // fixed height or aspect ratio based sizing
   tileAspectRatioPreset: string; // e.g. "16:9"
@@ -91,6 +92,7 @@ export const DEFAULT_SETTINGS: SoundboardSettings = {
   mediaElementThresholdMB: 25,
   ambienceVolume: 1,
   simpleView: false,
+  playOnlyWithButton: false,
   folderViewModes: {},
   tileSizingMode: "fixed-height",
   tileAspectRatioPreset: "16:9",
@@ -374,6 +376,12 @@ export class SoundboardSettingTab extends PluginSettingTab {
             "Global default: if no per-folder override exists, folders are shown either as grid or simple list.",
           ),
           this.control(
+            "Start only with the play button",
+            "playOnlyWithButton",
+            { type: "toggle" },
+            "If enabled, tapping a tile or row does nothing; use the play button instead. Useful on tablets and with a stylus to avoid accidental starts.",
+          ),
+          this.control(
             "Tile sizing mode",
             "tileSizingMode",
             {
@@ -530,6 +538,7 @@ export class SoundboardSettingTab extends PluginSettingTab {
       "toolbarFourFolders",
       "showAllFoldersOption",
       "simpleView",
+      "playOnlyWithButton",
       "tileSizingMode",
       "tileAspectRatioPreset",
       "tileHeightPx",
@@ -936,6 +945,21 @@ export class SoundboardSettingTab extends PluginSettingTab {
           .setValue(this.plugin.settings.simpleView)
           .onChange((v) => {
             this.plugin.settings.simpleView = v;
+            void this.plugin.saveSettings();
+            this.plugin.refreshViews();
+          }),
+      );
+
+    new Setting(containerEl)
+      .setName("Start only with the play button")
+      .setDesc(
+        "If enabled, tapping a tile or row does nothing; use the play button instead. Useful on tablets and with a stylus to avoid accidental starts.",
+      )
+      .addToggle((tg) =>
+        tg
+          .setValue(this.plugin.settings.playOnlyWithButton)
+          .onChange((v) => {
+            this.plugin.settings.playOnlyWithButton = v;
             void this.plugin.saveSettings();
             this.plugin.refreshViews();
           }),

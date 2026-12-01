@@ -465,7 +465,6 @@ export default class TTRPGSoundboardPlugin extends Plugin {
   }
 
   getLoopEndTrimSecondsForPath(path: string): number {
-    if (!this.isAmbiencePath(path)) return 0;
     const pref = this.getSoundPref(path);
     const ms = pref.crossfadeMs;
     if (typeof ms !== "number" || !Number.isFinite(ms) || ms <= 0) return 0;
@@ -1817,6 +1816,7 @@ export default class TTRPGSoundboardPlugin extends Plugin {
         volume: effectiveVol,
         loop: loopSingleTrack,
         fadeInMs,
+        loopEndTrimSeconds: loopSingleTrack ? this.getLoopEndTrimSecondsForPath(file.path) : 0,
       });
 
       if (

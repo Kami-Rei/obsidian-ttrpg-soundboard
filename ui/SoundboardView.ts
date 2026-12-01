@@ -472,7 +472,7 @@ export default class SoundboardView extends ItemView {
     const loopEndTrimSeconds = this.plugin.getLoopEndTrimSecondsForPath(file.path);
 	const loopDelaySeconds = this.plugin.getLoopDelaySecondsForPath(file.path);
 
-    tile.onclick = async () => {
+    const play = async () => {
       if (!(await this.plugin.prepareBeforeStartingSingle(file))) {
         return;
       }
@@ -488,8 +488,10 @@ export default class SoundboardView extends ItemView {
 		loopDelaySeconds,
       });
     };
+    this.bindTileTap(tile, play);
 
     const controls = card.createDiv({ cls: "ttrpg-sb-btnrow" });
+    this.createPlayButton(controls, file.basename, play);
 
     const loopBtn = controls.createEl("button", {
       cls: "ttrpg-sb-icon-btn ttrpg-sb-loop",
@@ -565,7 +567,7 @@ export default class SoundboardView extends ItemView {
     const loopEndTrimSeconds = this.plugin.getLoopEndTrimSecondsForPath(file.path);
 	const loopDelaySeconds = this.plugin.getLoopDelaySecondsForPath(file.path);
 
-    main.onclick = async () => {
+    const play = async () => {
       if (!(await this.plugin.prepareBeforeStartingSingle(file))) {
         return;
       }
@@ -581,8 +583,10 @@ export default class SoundboardView extends ItemView {
 		loopDelaySeconds,
       });
     };
+    this.bindTileTap(main, play);
 
     const controls = row.createDiv({ cls: "ttrpg-sb-simple-controls" });
+    this.createPlayButton(controls, file.basename, play);
 
     const loopBtn = controls.createEl("button", {
       cls: "ttrpg-sb-icon-btn ttrpg-sb-loop",
@@ -690,11 +694,13 @@ export default class SoundboardView extends ItemView {
       this.setTileBackgroundImage(tile, pl.cover);
     }
 
-    tile.onclick = () => {
+    const play = () => {
       void this.plugin.startPlaylist(pl);
     };
+    this.bindTileTap(tile, play);
 
     const controls = card.createDiv({ cls: "ttrpg-sb-btnrow" });
+    this.createPlayButton(controls, pl.name, play);
 
     const prevBtn = controls.createEl("button", { cls: "ttrpg-sb-icon-btn" });
     setIcon(prevBtn, "skip-back");
@@ -730,11 +736,13 @@ export default class SoundboardView extends ItemView {
     main.createSpan({ cls: "ttrpg-sb-simple-title", text: pl.name });
     main.createSpan({ cls: "ttrpg-sb-simple-duration", text: `${pl.tracks.length} tracks` });
 
-    main.onclick = () => {
+    const play = () => {
       void this.plugin.startPlaylist(pl);
     };
+    this.bindTileTap(main, play);
 
     const controls = row.createDiv({ cls: "ttrpg-sb-simple-controls" });
+    this.createPlayButton(controls, pl.name, play);
 
     const prevBtn = controls.createEl("button", { cls: "ttrpg-sb-icon-btn" });
     setIcon(prevBtn, "skip-back");
@@ -765,6 +773,33 @@ export default class SoundboardView extends ItemView {
     }
   }
 	
+  private bindTileTap(el: HTMLElement, play: () => unknown): void {
+    if (this.plugin.settings.playOnlyWithButton) {
+      el.addClass("ttrpg-sb-tap-disabled");
+      return;
+    }
+    el.onclick = () => {
+      void play();
+    };
+  }
+
+  private createPlayButton(
+    controls: HTMLElement,
+    label: string,
+    play: () => unknown,
+  ): HTMLButtonElement {
+    const btn = controls.createEl("button", {
+      cls: "ttrpg-sb-icon-btn ttrpg-sb-play",
+      attr: { type: "button", "aria-label": `Play ${label}` },
+    });
+    setIcon(btn, "play");
+    btn.onclick = (ev) => {
+      ev.stopPropagation();
+      void play();
+    };
+    return btn;
+  }
+
   private createPlaylistOptionsButton(
     controls: HTMLElement,
     pl: PlaylistInfo,

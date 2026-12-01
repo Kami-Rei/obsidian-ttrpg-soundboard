@@ -27,6 +27,19 @@ export class PlaylistSettingsModal extends Modal {
 		let randomSingleTrackLoop = !!pref.randomSingleTrackLoop;
 	  let insertExclusiveButton = false;
 
+    const playlistInfo = this.plugin.findPlaylistByPath(this.folderPath);
+    if (playlistInfo?.kind === "json") {
+      new Setting(contentEl)
+        .setName("JSON playlist")
+        .setDesc("Edit the tracks of this JSON playlist.")
+        .addButton((b) =>
+          b.setButtonText("Edit playlist").onClick(() => {
+            this.close();
+            this.plugin.openJsonPlaylistEditor(this.folderPath);
+          }),
+        );
+    }
+
     new Setting(contentEl)
       .setName("Fade in (ms)")
       .setDesc("Leave empty to use the global default.")

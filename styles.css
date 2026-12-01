@@ -776,3 +776,74 @@ body.is-tablet .ttrpg-sb-now-controls .ttrpg-sb-inline-volume {
     line-height: 24px;
   }
 }
+/* ===== Touch / stylus (tablets): bigger targets ===== */
+
+.ttrpg-sb-tap-disabled {
+  cursor: default;
+}
+
+/* Play button highlighted with accent color */
+.ttrpg-sb-card .ttrpg-sb-icon-btn.ttrpg-sb-play,
+.ttrpg-sb-simple-row .ttrpg-sb-icon-btn.ttrpg-sb-play {
+  color: var(--interactive-accent);
+}
+
+@media (pointer: coarse) {
+  body .workspace-leaf-content[data-type="ttrpg-soundboard-view"] .view-content.ttrpg-sb-view .ttrpg-sb-icon-btn,
+  body .workspace-leaf-content[data-type="ttrpg-soundboard-nowplaying"] .view-content.ttrpg-sb-view .ttrpg-sb-icon-btn {
+    width: 40px;
+    min-width: 40px;
+    max-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    max-height: 40px;
+    border-radius: 8px;
+  }
+
+  body .workspace-leaf-content[data-type="ttrpg-soundboard-view"] .view-content.ttrpg-sb-view .ttrpg-sb-stop,
+  body .workspace-leaf-content[data-type="ttrpg-soundboard-view"] .view-content.ttrpg-sb-view .ttrpg-sb-stop-all,
+  body .workspace-leaf-content[data-type="ttrpg-soundboard-nowplaying"] .view-content.ttrpg-sb-view .ttrpg-sb-stop,
+  body .workspace-leaf-content[data-type="ttrpg-soundboard-nowplaying"] .view-content.ttrpg-sb-view .ttrpg-sb-stop-all {
+    height: 40px;
+    min-height: 40px;
+    max-height: 40px;
+    line-height: 40px;
+    padding: 0 14px;
+    border-radius: 8px;
+  }
+
+  .workspace-leaf-content[data-type="ttrpg-soundboard-view"] .ttrpg-sb-icon-btn svg,
+  .workspace-leaf-content[data-type="ttrpg-soundboard-nowplaying"] .ttrpg-sb-icon-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .ttrpg-sb-btnrow,
+  .ttrpg-sb-simple-controls {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Volume slider gets its own full-width row with a large thumb */
+  .ttrpg-sb-btnrow .ttrpg-sb-inline-volume,
+  .ttrpg-sb-simple-controls .ttrpg-sb-inline-volume {
+    order: 99;
+    flex: 1 0 100%;
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+  }
+
+  .ttrpg-sb-inline-volume::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+  }
+
+  .ttrpg-sb-simple-row {
+    flex-wrap: wrap;
+  }
+
+  .ttrpg-sb-simple-main {
+    min-height: 40px;
+  }
+}

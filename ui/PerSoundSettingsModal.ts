@@ -18,7 +18,6 @@ export class PerSoundSettingsModal extends Modal {
 
     const pref = this.plugin.getSoundPref(this.filePath);
     const defaultLoop = this.plugin.getDefaultLoopForPath(this.filePath);
-    const isAmbience = this.plugin.isAmbiencePath(this.filePath);
 
     let fadeInStr = typeof pref.fadeInMs === "number" ? String(pref.fadeInMs) : "";
     let fadeOutStr = typeof pref.fadeOutMs === "number" ? String(pref.fadeOutMs) : "";
@@ -78,7 +77,7 @@ export class PerSoundSettingsModal extends Modal {
         }),
       );
 	  
-    if (isAmbience) {
+    {
       new Setting(contentEl)
         .setName("Crossfade (ms)")
         .setDesc("When looping, restart earlier by this amount to skip silence at the end. Leave empty for default.")
@@ -181,10 +180,8 @@ export class PerSoundSettingsModal extends Modal {
             pref.loop = loop;
           }
 
-          if (isAmbience) {
-            if (cf == null || cf <= 0) delete pref.crossfadeMs;
-            else pref.crossfadeMs = cf;
-          }
+          if (cf == null || !Number.isFinite(cf) || cf <= 0) delete pref.crossfadeMs;
+          else pref.crossfadeMs = cf;
 		  
           if (parsedLoopDelays.length > 0) {
             pref.loopDelaySeconds = parsedLoopDelays;
