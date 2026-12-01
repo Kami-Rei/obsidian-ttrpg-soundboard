@@ -797,6 +797,7 @@ body.is-tablet .ttrpg-sb-now-controls .ttrpg-sb-inline-volume {
     height: 40px;
     min-height: 40px;
     max-height: 40px;
+    padding: 0;
     border-radius: 8px;
   }
 
@@ -814,8 +815,12 @@ body.is-tablet .ttrpg-sb-now-controls .ttrpg-sb-inline-volume {
 
   .workspace-leaf-content[data-type="ttrpg-soundboard-view"] .ttrpg-sb-icon-btn svg,
   .workspace-leaf-content[data-type="ttrpg-soundboard-nowplaying"] .ttrpg-sb-icon-btn svg {
+    display: block;
+    flex: 0 0 auto;
     width: 20px;
+    min-width: 20px;
     height: 20px;
+    min-height: 20px;
   }
 
   .ttrpg-sb-btnrow,
