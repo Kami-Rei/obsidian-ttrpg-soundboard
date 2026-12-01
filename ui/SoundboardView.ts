@@ -9,6 +9,7 @@ import {
   isExternalAudioFile,
   LibraryFile,
 } from "../util/externalFiles";
+import { makeTouchSafeSlider } from "../util/touchSlider";
 
 export const VIEW_TYPE_TTRPG_SOUNDBOARD = "ttrpg-soundboard-view";
 
@@ -345,6 +346,7 @@ export default class SoundboardView extends ItemView {
     volInput.max = "1";
     volInput.step = "0.01";
     volInput.value = String(this.plugin.settings.masterVolume);
+    makeTouchSafeSlider(volInput);
     volInput.oninput = () => {
       const v = Number(volInput.value);
       this.plugin.settings.masterVolume = v;
@@ -359,6 +361,7 @@ export default class SoundboardView extends ItemView {
     ambInput.max = "1";
     ambInput.step = "0.01";
     ambInput.value = String(this.plugin.settings.ambienceVolume);
+    makeTouchSafeSlider(ambInput);
     ambInput.oninput = () => {
       const v = Number(ambInput.value);
       this.plugin.settings.ambienceVolume = v;
@@ -536,6 +539,8 @@ export default class SoundboardView extends ItemView {
 
     this.plugin.registerVolumeSliderForPath(file.path, inlineVol);
 
+    makeTouchSafeSlider(inlineVol);
+
     inlineVol.oninput = () => {
       const v = Number(inlineVol.value);
       this.plugin.setVolumeForPathFromSlider(file.path, v, inlineVol);
@@ -629,6 +634,8 @@ export default class SoundboardView extends ItemView {
     inlineVol.value = String(pref.volume ?? 1);
 
     this.plugin.registerVolumeSliderForPath(file.path, inlineVol);
+
+    makeTouchSafeSlider(inlineVol);
 
     inlineVol.oninput = () => {
       const v = Number(inlineVol.value);

@@ -852,3 +852,13 @@ body.is-tablet .ttrpg-sb-now-controls .ttrpg-sb-inline-volume {
     min-height: 40px;
   }
 }
+
+/* Touch-safe sliders: only the thumb is draggable, the track lets the page scroll */
+.ttrpg-sb-touch-slider {
+  touch-action: pan-y;
+}
+
+.ttrpg-sb-touch-slider.is-dragging::-webkit-slider-thumb {
+  transform: scale(1.25);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--interactive-accent) 35%, transparent);
+}

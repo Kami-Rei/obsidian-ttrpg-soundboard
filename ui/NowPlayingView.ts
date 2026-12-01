@@ -2,6 +2,7 @@ import { ItemView, setIcon, WorkspaceLeaf } from "obsidian";
 import type TTRPGSoundboardPlugin from "../main";
 import type { PlaylistInfo } from "../util/fileDiscovery";
 import type { LibraryFile } from "../util/externalFiles";
+import { makeTouchSafeSlider } from "../util/touchSlider";
 
 export const VIEW_TYPE_TTRPG_NOWPLAYING = "ttrpg-soundboard-nowplaying";
 
@@ -144,6 +145,8 @@ export default class NowPlayingView extends ItemView {
 
     this.plugin.registerVolumeSliderForPath(path, volSlider);
 
+    makeTouchSafeSlider(volSlider);
+
     volSlider.oninput = () => {
       const v = Number(volSlider.value);
       this.plugin.setVolumeForPathFromSlider(path, v, volSlider);
@@ -220,6 +223,8 @@ export default class NowPlayingView extends ItemView {
 
     const pref = this.plugin.getPlaylistPref(playlistPath);
     volSlider.value = String(pref.volume ?? 1);
+
+    makeTouchSafeSlider(volSlider);
 
     volSlider.oninput = () => {
       const v = Number(volSlider.value);
